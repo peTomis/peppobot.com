@@ -36,13 +36,14 @@ This repository has two companion artifacts on claude.ai. They mirror the site's
 | Artifact | Slug | What it mirrors |
 | --- | --- | --- |
 | **peppobot - system design** (Design System) | `32784d95-a1d1-4a32-a50b-b8c139f65cc1` | Tokens (`src/app/globals.css`, `src/app/fonts.ts`, the colours in `STATUS_COLORS`, `TIERS` and `GACHA_STYLES`), the `hex` and cut-corner shapes, the site's components in `src/components` (guides and previews, styled by `project/components/bundle.css`), the logos and icons in `public/`, the brand guide (voice, colour, type, shape, layout, motion, accessibility) |
-| **peppobot - website** (Design canvas) | `ad16bc33-cc73-4bb2-853d-29ce4867826c` | The site's pages as designs (`project/Main.dc.html` home desktop, `project/Home-mobile.dc.html` home mobile, `Library`, `Report` (Arknights: Endfield), `Telemetry`, `Protocol`) and its own copy of the tokens (`project/ds/peppobot/tokens.json`) |
+| **peppobot - website** (Design canvas) | `ad16bc33-cc73-4bb2-853d-29ce4867826c` | Page **Site**: the site's pages as designs (`project/Main.dc.html` home desktop, `project/Home-mobile.dc.html` home mobile, `Library`, `Report` (Arknights: Endfield), `Telemetry`, `Protocol`). Page **Social**: the channel graphics (`project/Social-*.dc.html`: Twitch banner, offline screen and 5 panels, YouTube banner and watermark, avatar), at their export sizes. Plus its own copy of the tokens (`project/ds/peppobot/tokens.json`) |
 
 What triggers an update:
 
 - A colour, font, type size, spacing, shape (clip-path), breakpoint or animation value is added, changed or removed: update the design system's `tokens.json`, `tokens.css`, `components/bundle.css` and any guide that names it, then copy the new `tokens.json` into the website's `project/ds/peppobot/tokens.json` and update every screen that uses the value.
 - A component in `src/components` is added, removed or changes look or behaviour: update its guide and preview in the design system, and the screens in the website that show it.
 - UI copy changes (`src/i18n/dictionaries/en.json`; the screens are in English): update the text in the website screens, and quoted examples in the design system's brand guide.
+- The brand changes (a colour, the fonts, the logo, the tagline or the ticker slogans): also update the Social graphics, keeping each at its export size. They use their own copy of the logo (white on transparent, not `public/peppobot.png`): replace it only when the logo itself changes.
 - A page section, layout or asset (`public/peppobot.png`, `public/og.png`, `public/icons/*`) changes: update both where it appears. A new or changed image is a new upload in each artifact (`upload_asset`), not a file path.
 
 What does not trigger one:
